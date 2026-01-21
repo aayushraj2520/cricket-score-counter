@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- Meta Configuration -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Page Title -->
+    <title>Cricket Score counter</title>
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- ================= HEADER ================= -->
+    <!-- Contains app title and hamburger menu -->
+    <header>
+      <button id="menu">&#9776;</button>
+      <h1>Cricket score counter</h1>
+    </header>
+
+    <!-- ================= SIDEBAR ================= -->
+    <!-- Hidden menu shown when hamburger is clicked -->
+    <div class="sidebar" id="sidebar">
+      <h2>Menu</h2>
+      <button id="reset-btn">Reset Score</button>
+    </div>
+
+    <!-- ================= OVERLAY ================= -->
+    <!-- Background layer when sidebar is open -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main>
+      <!-- Main Score Counter Container -->
+      <div class="score-counter">
+        <!-- ========== TEAM HOME SECTION ========== -->
+        <div class="team-home">
+          <!-- Team Home Heading -->
+          <h2 class="team-heading">TEAM HOME</h2>
+
+          <!-- Team Home Score Display -->
+          <div id="team-home-score" class="team-score">0</div>
+
+          <!-- Team Home Balls & Overs -->
+          <p id="team-home-balls" class="team-balls">Balls : 0</p>
+
+          <!-- Team Home Score Buttons -->
+          <div class="btn-container" id="team-home-score-btns">
+            <!-- First Row of Buttons -->
+            <div class="row">
+              <button class="zero-btn score-btn" data-score="0">+0</button>
+              <button class="one-btn score-btn" data-score="1">+1</button>
+              <button class="two-btn score-btn" data-score="2">+2</button>
+            </div>
+
+            <!-- Second Row of Buttons -->
+            <div class="row">
+              <button class="three-btn score-btn" data-score="3">+3</button>
+              <button class="four-btn score-btn" data-score="4">+4</button>
+              <button class="six-btn score-btn" data-score="6">+6</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Divider between teams -->
+        <div class="divider"></div>
+
+        <!-- ========== TEAM GUEST SECTION ========== -->
+        <div class="team-guest">
+          <!-- Team Guest Heading -->
+          <h2 class="team-heading">TEAM GUEST</h2>
+
+          <!-- Team Guest Score Display -->
+          <div id="team-guest-score" class="team-score">0</div>
+
+          <!-- Team Guest Balls & Overs -->
+          <p id="team-guest-balls" class="team-balls">Balls : 0</p>
+
+          <!-- Team Guest Score Buttons -->
+          <div class="btn-container" id="team-guest-score-btns">
+            <!-- First Row of Buttons -->
+            <div class="row">
+              <button class="zero-btn score-btn" data-score="0">+0</button>
+              <button class="one-btn score-btn" data-score="1">+1</button>
+              <button class="two-btn score-btn" data-score="2">+2</button>
+            </div>
+
+            <!-- Second Row of Buttons -->
+            <div class="row">
+              <button class="three-btn score-btn" data-score="3">+3</button>
+              <button class="four-btn score-btn" data-score="4">+4</button>
+              <button class="six-btn score-btn" data-score="6">+6</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <!-- Reserved for future features (ads, credits, etc.) -->
+    <footer></footer>
+
+    <!-- ================= SCRIPT ================= -->
+    <!-- Main JavaScript file -->
+    <script src="./index.js"></script>
+  </body>
+</html>

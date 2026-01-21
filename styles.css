@@ -1,0 +1,233 @@
+/* ================= FONT ================= */
+/* Custom digital font for scoreboard */
+@font-face {
+  font-family: digital;
+  src: url("./assets/digital-7.ttf");
+}
+
+/* ================= RESET ================= */
+/* Remove default margin/padding & set box model */
+*,
+*::before,
+*::after {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BASE ================= */
+/* Global body styles */
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+    Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  line-height: 1.4;
+  background-color: #1e1e1e;
+}
+
+/* ================= BUTTONS ================= */
+/* Default button style */
+button {
+  padding: 0.5rem 1rem;
+  border: none;
+  cursor: pointer;
+}
+
+/* Score buttons (+0, +1, +2...) */
+.score-btn {
+  width: 48px;
+  height: 48px;
+  font-family: digital;
+  font-size: 24px;
+  font-weight: 600;
+  border: 2px solid #9aabd8;
+  border-radius: 6px;
+  background: #1b244a;
+  color: #9aabd8;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.05s ease;
+}
+
+/* Hover effect on score buttons */
+.score-btn:hover {
+  background-color: #9aabd8;
+  color: #1b244a;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Active (click) effect */
+.score-btn:active {
+  transform: scale(0.95);
+}
+
+/* ================= HEADER ================= */
+/* Top header containing title and menu */
+header {
+  display: flex;
+  background-color: #080001;
+  color: #eeeeee;
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 8px;
+}
+
+/* Hamburger menu button */
+#menu {
+  background-color: #080001;
+  color: #eeeeee;
+  font-size: 24px;
+}
+
+/* ================= MAIN CONTAINER ================= */
+/* Main score counter wrapper */
+.score-counter {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: #1b244a;
+  color: #eeeeee;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 16px;
+}
+
+/* ================= DIVIDER ================= */
+/* Line separating both teams */
+.divider {
+  height: 2px;
+  background: royalblue;
+}
+
+/* ================= TEAM SECTIONS ================= */
+/* Team home container */
+.team-home {
+  margin: 20px 0 0 0;
+  height: 100vh;
+}
+
+/* Team guest container */
+.team-guest {
+  margin: 20px 0 0 0;
+  height: 100vh;
+}
+
+/* Team heading text */
+.team-heading {
+  margin: 8px auto;
+  text-align: center;
+}
+
+/* ================= SCORE DISPLAY ================= */
+/* Large digital score display */
+.team-score {
+  min-height: 150px;
+  margin: 0 auto;
+  background: #080001;
+  color: #f94f6d;
+  display: flex;
+  padding: 1rem;
+  justify-content: center;
+  align-items: center;
+  font-size: 6rem;
+  font-weight: 800;
+  letter-spacing: 4px;
+  font-family: digital, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+/* Balls and overs display */
+.team-balls {
+  margin: 8px;
+  text-align: center;
+  font-size: 1rem;
+}
+
+/* ================= BUTTON ROWS ================= */
+/* Row holding score buttons */
+.row {
+  display: flex;
+  justify-content: space-around;
+  margin: 16px 8px;
+}
+
+/* ================= RESPONSIVE ================= */
+/* Tablet and above layout */
+@media (min-width: 500px) {
+  .score-counter {
+    flex-direction: row;
+    justify-content: space-around;
+    height: 100vh;
+  }
+
+  .team-home {
+    flex-grow: 1;
+    height: 80vh;
+  }
+
+  .team-guest {
+    flex-grow: 1;
+    height: 80vh;
+  }
+
+  .row {
+    margin-top: 16px;
+    margin-bottom: 16px;
+  }
+
+  .divider {
+    background-color: #9aabd8;
+    width: 1px;
+    height: 70%;
+    margin: 18px 16px;
+  }
+}
+
+/* ================= SIDEBAR MENU ================= */
+/* Sidebar container (hidden by default) */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100%;
+  background: #111;
+  color: white;
+  padding: 20px;
+  transition: left 0.3s ease;
+  z-index: 1000;
+}
+
+/* Sidebar title */
+.sidebar h2 {
+  margin-bottom: 20px;
+}
+
+/* Sidebar buttons (Reset etc.) */
+.sidebar button {
+  padding: 10px 15px;
+  width: 100%;
+  border: none;
+  background: crimson;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+/* Sidebar visible state */
+.sidebar.active {
+  left: 0;
+}
+
+/* ================= OVERLAY ================= */
+/* Dark background when sidebar is open */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: none;
+  z-index: 900;
+}
+
+/* Overlay visible state */
+.overlay.active {
+  display: block;
+}
