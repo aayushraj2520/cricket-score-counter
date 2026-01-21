@@ -1,24 +1,34 @@
-/* =========================
+/* =========================================================
    ELEMENT REFERENCES
-   ========================= */
+   ---------------------------------------------------------
+   All DOM elements are selected at the top so that:
+   - They are easy to find
+   - Changes in HTML IDs/classes can be handled from one place
+   ========================================================= */
 
 // Score display elements
 const teamHomeScoreEl = document.getElementById("team-home-score");
 const teamGuestScoreEl = document.getElementById("team-guest-score");
 
-// Score button containers (event delegation)
+// Containers holding score buttons (used for event delegation)
 const teamHomeScoreBtns = document.getElementById("team-home-score-btns");
 const teamGuestScoreBtns = document.getElementById("team-guest-score-btns");
 
-// Sidebar related elements
+// Sidebar & menu related elements
 const menuBtn = document.getElementById("menu");
 const sidebar = document.getElementById("sidebar");
 const overlay = document.getElementById("overlay");
 const resetBtn = document.getElementById("reset-btn");
 
-/* =========================
+/* =========================================================
    APPLICATION STATE
-   ========================= */
+   ---------------------------------------------------------
+   These variables represent the current state of the match.
+   UI always reflects these values.
+   ========================================================= */
+
+// LocalStorage key (single source of truth)
+const STORAGE_KEY = "cricket-score-app";
 
 // Team Home state
 let teamHomeScore = 0;
@@ -28,104 +38,176 @@ let teamHomeBalls = 0;
 let teamGuestScore = 0;
 let teamGuestBalls = 0;
 
-/* =========================
-   INITIAL UI SETUP
-   ========================= */
+/* =========================================================
+   INITIAL LOAD
+   ---------------------------------------------------------
+   Restore saved match data (if available) when page loads
+   ========================================================= */
 
-// Initialize scores on UI
-teamHomeScoreEl.textContent = teamHomeScore;
-teamGuestScoreEl.textContent = teamGuestScore;
+loadMatchFromLocalStorage();
 
-/* =========================
-   TEAM HOME EVENTS
-   ========================= */
+/**
+ * Loads match data from localStorage and updates state + UI
+ * Runs once when the application starts
+ */
+function loadMatchFromLocalStorage() {
+  const data = localStorage.getItem(STORAGE_KEY);
 
-// Handle clicks on Team Home score buttons using event delegation
+  // If no data is saved yet, exit safely
+  if (data === null) return;
+
+  const match = JSON.parse(data);
+
+  // Restore state
+  teamHomeScore = match.teamHomeScore;
+  teamHomeBalls = match.teamHomeBalls;
+  teamGuestScore = match.teamGuestScore;
+  teamGuestBalls = match.teamGuestBalls;
+
+  // Update UI
+  teamHomeScoreEl.textContent = teamHomeScore;
+  teamGuestScoreEl.textContent = teamGuestScore;
+
+  updateTeamHomeBallsCount();
+  updateTeamGuestBallsCount();
+}
+
+/**
+ * Saves the current match state to localStorage
+ * Called after every score update
+ */
+function saveMatchToLocalStorage() {
+  const matchData = {
+    teamHomeScore,
+    teamHomeBalls,
+    teamGuestScore,
+    teamGuestBalls,
+  };
+
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(matchData));
+}
+
+/* =========================================================
+   TEAM HOME EVENTS & HELPERS
+   ========================================================= */
+
+/**
+ * Handles clicks on Team Home score buttons
+ * Uses event delegation for better performance
+ */
 teamHomeScoreBtns.addEventListener("click", (e) => {
-  if (e.target.tagName === "BUTTON") {
-    const score = parseInt(e.target.dataset.score);
+  if (e.target.tagName !== "BUTTON") return;
 
-    teamHomeScore += score;
-    teamHomeBalls += 1;
+  const score = parseInt(e.target.dataset.score, 10);
 
-    teamHomeScoreEl.textContent = teamHomeScore;
-    updateTeamHomeBallsCount();
-  }
+  // Update state
+  teamHomeScore += score;
+  teamHomeBalls += 1;
+
+  // Update UI
+  teamHomeScoreEl.textContent = teamHomeScore;
+  updateTeamHomeBallsCount();
+
+  // Persist state
+  saveMatchToLocalStorage();
 });
 
-// Update Team Home overs and balls display
+/**
+ * Updates Team Home overs & balls display
+ */
 function updateTeamHomeBallsCount() {
-  let overs = parseInt(teamHomeBalls / 6);
-  let balls = teamHomeBalls % 6;
+  const overs = Math.floor(teamHomeBalls / 6);
+  const balls = teamHomeBalls % 6;
 
-  let ballsString = `Balls : ${overs} Overs ${balls} balls`;
-  document.getElementById("team-home-balls").textContent = ballsString;
+  document.getElementById("team-home-balls").textContent =
+    `Balls : ${overs} Overs ${balls} balls`;
 }
 
-/* =========================
-   TEAM GUEST EVENTS
-   ========================= */
+/* =========================================================
+   TEAM GUEST EVENTS & HELPERS
+   ========================================================= */
 
-// Handle clicks on Team Guest score buttons using event delegation
+/**
+ * Handles clicks on Team Guest score buttons
+ * Uses event delegation for consistency
+ */
 teamGuestScoreBtns.addEventListener("click", (e) => {
-  if (e.target.tagName === "BUTTON") {
-    const score = parseInt(e.target.dataset.score);
+  if (e.target.tagName !== "BUTTON") return;
 
-    teamGuestScore += score;
-    teamGuestBalls += 1;
+  const score = parseInt(e.target.dataset.score, 10);
 
-    teamGuestScoreEl.textContent = teamGuestScore;
-    updateTeamGuestBallsCount();
-  }
+  // Update state
+  teamGuestScore += score;
+  teamGuestBalls += 1;
+
+  // Update UI
+  teamGuestScoreEl.textContent = teamGuestScore;
+  updateTeamGuestBallsCount();
+
+  // Persist state
+  saveMatchToLocalStorage();
 });
 
-// Update Team Guest overs and balls display
+/**
+ * Updates Team Guest overs & balls display
+ */
 function updateTeamGuestBallsCount() {
-  let overs = parseInt(teamGuestBalls / 6);
-  let balls = teamGuestBalls % 6;
+  const overs = Math.floor(teamGuestBalls / 6);
+  const balls = teamGuestBalls % 6;
 
-  let ballsString = `Balls : ${overs} Overs ${balls} balls`;
-  document.getElementById("team-guest-balls").textContent = ballsString;
+  document.getElementById("team-guest-balls").textContent =
+    `Balls : ${overs} Overs ${balls} balls`;
 }
 
-/* =========================
+/* =========================================================
    SIDEBAR / MENU LOGIC
-   ========================= */
+   ========================================================= */
 
-// Toggle sidebar open/close when menu button is clicked
+/**
+ * Toggle sidebar visibility when menu button is clicked
+ */
 menuBtn.addEventListener("click", () => {
   sidebar.classList.toggle("active");
   overlay.classList.toggle("active");
 });
 
-// Close sidebar when overlay is clicked
+/**
+ * Close sidebar when overlay is clicked
+ */
 overlay.addEventListener("click", () => {
   sidebar.classList.remove("active");
   overlay.classList.remove("active");
 });
 
-/* =========================
+/* =========================================================
    RESET MATCH LOGIC
-   ========================= */
+   ---------------------------------------------------------
+   Clears:
+   - Application state
+   - UI
+   - LocalStorage
+   ========================================================= */
 
-// Reset all scores and balls when reset button is clicked
 resetBtn.addEventListener("click", () => {
-  // Reset state values
+  // Reset state
   teamHomeScore = 0;
   teamHomeBalls = 0;
   teamGuestScore = 0;
   teamGuestBalls = 0;
 
-  // Update UI
-  teamHomeScoreEl.textContent = teamHomeScore;
-  teamGuestScoreEl.textContent = teamGuestScore;
+  // Reset UI
+  teamHomeScoreEl.textContent = 0;
+  teamGuestScoreEl.textContent = 0;
 
   document.getElementById("team-home-balls").textContent =
     "Balls : 0 Overs 0 balls";
   document.getElementById("team-guest-balls").textContent =
     "Balls : 0 Overs 0 balls";
 
-  // Close sidebar after reset
+  // Clear persisted data
+  localStorage.removeItem(STORAGE_KEY);
+
+  // Close sidebar
   sidebar.classList.remove("active");
   overlay.classList.remove("active");
 });
